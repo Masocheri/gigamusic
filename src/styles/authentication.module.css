@@ -1,0 +1,179 @@
+.container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    opacity: 0;
+    user-select: none;
+    transition: .2s;
+}
+
+.container.show {
+    z-index: 3;
+    opacity: 1;
+}
+
+.black_background {
+    width: 100%;
+    height: 100%;
+    background-color: #000000b0;
+    z-index: 3;
+}
+
+.form {
+    z-index: 4;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    background-color: #101010;
+    color: #fff;
+    padding: 50px 40px;
+    border-radius: 10px;
+}
+
+.input_box {
+    width: 100%;
+}
+
+.input_lable {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.form input {
+    background-color: #151515;
+    color: #fff;
+    border-radius: 5px;
+    width: 100%;
+    border: 1px solid #151515;
+    box-sizing: border-box;
+    outline: 0;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.form input:focus {
+    border-color: #00ffdd;
+}
+
+.main_title {
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.submit_btn {
+    background-color: #00ffdd;
+    color: #101010;
+    font-size: 14px;
+    width: 100%;
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid #00ffdd;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: .1s;
+}
+
+.submit_btn:hover {
+    background: none;
+    color: #00ffdd;
+}
+
+.close_btn {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    background-color: #fff;
+    color: #101010;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.close_btn:hover {
+    background-color: #00ffdd;
+}
+
+.top_section {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.have_account {
+    color: #999;
+    font-size: 12px;
+    width: 100%;
+    text-align: start;
+    margin: 20px 0 0 0;
+}
+
+.have_account span {
+    color: #00ffdd;
+    margin-left: 5px;
+}
+
+.have_account span:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.forgot_password {
+    color: #00ffdd;
+    font-size: 12px;
+}
+
+.forgot_password:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.password_lable_box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.password_lable_box .input_lable {
+    margin: 0;
+}
+
+@media (max-width: 424px) {
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container.show {
+        z-index: 3;
+        opacity: 1;
+    }
+
+    .black_background {
+        width: 100%;
+        height: 100%;
+        background-color: #000000b0;
+        z-index: 3;
+    }
+
+    .form {
+        width: calc(100% - 60px);
+        padding: 40px 30px;
+        border-radius: 0;
+    }
+}

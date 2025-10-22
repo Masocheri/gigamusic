@@ -1,24 +1,54 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Playlists from "./pages/Playlists";
+import Explore from "./pages/Explore";
+import MusicBar from "./components/musicBar";
+import UserPlayList from "./components/userPlaylist";
+import { useState } from "react";
+import Authentication from "./components/authentication";
 
 function App() {
+  const [userPlaylistStatus, setUserPlaylistStatus] = useState(false);
+
+  const [authStatus, setAuthStatus] = useState(false);
+
+  const [menuStatus, setMenuStatus] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Playlists
+              status={userPlaylistStatus}
+              setStatus={setUserPlaylistStatus}
+              setAuthStatus={setAuthStatus}
+              menuStatus={menuStatus}
+              setMenuStatus={setMenuStatus}
+            />
+          }
+        />
+        <Route
+          path="/explore"
+          element={
+            <Explore
+              setAuthStatus={setAuthStatus}
+              menuStatus={menuStatus}
+              setMenuStatus={setMenuStatus}
+            />
+          }
+        />
+      </Routes>
+
+      <MusicBar menuStatus={menuStatus} />
+
+      <UserPlayList
+        status={userPlaylistStatus}
+        setStatus={setUserPlaylistStatus}
+      />
+
+      <Authentication status={authStatus} setStatus={setAuthStatus} />
+    </BrowserRouter>
   );
 }
 

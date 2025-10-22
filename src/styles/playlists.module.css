@@ -1,0 +1,612 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-color: #101010;
+}
+
+.right_content {
+  width: calc(100% - 345px);
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  position: relative;
+}
+
+.playlists {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 140px;
+  overflow-y: scroll;
+  width: 100%;
+  height: 100%;
+}
+
+.playlists::-webkit-scrollbar {
+  width: 3px;
+}
+
+.playlists::-webkit-scrollbar-track {
+  background: #151515;
+}
+
+.playlists::-webkit-scrollbar-thumb {
+  background: #00ffdd;
+}
+
+.playlists::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.playlist_box {
+  width: calc(100% / 8 - 20px);
+  height: fit-content;
+  margin: 0 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.user_playlist_box .playlist_name {
+  font-weight: 100;
+  margin-top: 15px;
+  color: inherit;
+}
+
+.playlist_icon {
+  font-size: 40px;
+  color: inherit;
+}
+
+.user_playlist_box {
+  background-color: #151515;
+  height: 172px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  transition: .2s;
+}
+
+.user_playlist_box:hover {
+  color: #00ffdd;
+}
+
+.playlist_cover {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+}
+
+.playlist_cover_box {
+  width: 100%;
+  position: relative;
+}
+
+.blue_layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #101010ad;
+  cursor: pointer;
+  z-index: 1;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.blue_layer:hover {
+  opacity: 1;
+}
+
+.blue_layer_icon {
+  color: #00ffdd;
+  font-size: 30px;
+}
+
+.playlist_name {
+  margin: 10px 0 5px 0;
+  color: #00ffdd;
+  font-weight: bold;
+}
+
+.playlist_tracks {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  background-color: #151515;
+  color: #fff;
+  font-size: 12px;
+  padding: 5px;
+  letter-spacing: 1px;
+}
+
+.no_result {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #555;
+  font-size: 20px;
+  letter-spacing: 1px;
+  position: absolute;
+  z-index: 1;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+}
+
+.no_result img {
+  width: 100%;
+  opacity: .5;
+  filter: grayscale(.5);
+  object-fit: contain;
+}
+
+.no_result div {
+  margin-top: 20px;
+}
+
+.user_musics {
+  display: flex;
+  flex-direction: column;
+  background-color: #151515;
+  border-radius: 10px;
+  min-width: 300px;
+  max-height: 0;
+  overflow-y: scroll;
+  padding: 0;
+  transition: .3s;
+  opacity: 0;
+  position: absolute;
+  top: calc(100% - 25px);
+  z-index: 2;
+}
+
+.user_musics::-webkit-scrollbar {
+  width: 0;
+}
+
+.user_musics.show {
+  max-height: 300px;
+  padding: 0;
+  opacity: 1;
+}
+
+.track_item {
+  display: flex;
+  align-items: center;
+  padding: 10px 30px;
+}
+
+.track_item:hover {
+  background-color: #0f0f0f;
+}
+
+.track_item.show {
+  background-color: #0f0f0f;
+}
+
+.track_item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.track_information {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .5px;
+  margin-left: 10px;
+}
+
+.track_artist {
+  color: #555;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.hidden_background {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+.hidden_background.show {
+  display: block;
+}
+
+.user_music {
+  width: calc(100% - 20px);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  position: relative;
+  cursor: pointer;
+  color: #fff;
+}
+
+.user_music:hover {
+  background-color: #252525;
+}
+
+.user_music:last-child {
+  margin: 0;
+}
+
+.user_music.show {
+  background-color: #0c0c0c;
+}
+
+.user_music img {
+  width: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.music_information {
+  margin-left: 10px;
+}
+
+.music_artist {
+  font-size: 12px;
+  position: absolute;
+  bottom: 10px;
+  transition: 0.2s;
+  opacity: 1;
+}
+
+.music_artist.show {
+  opacity: 0;
+}
+
+.music_name {
+  position: absolute;
+  bottom: 50%;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.music_name.show {
+  bottom: 10px;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.bit_slider {
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  transition: 0.2s;
+  height: 0;
+  margin-bottom: 25px;
+}
+
+.bit_slider.show {
+  opacity: 1;
+  height: fit-content;
+}
+
+.bit {
+  width: 2px;
+  background-color: #00ffdd;
+  margin: 0 1px;
+}
+
+.bit_slider.pause .bit {
+  height: 2px !important;
+  animation: none;
+}
+
+.bit_1 {
+  animation: bit1 0.5s infinite alternate;
+}
+
+.bit_2 {
+  animation: bit2 0.6s infinite alternate;
+}
+
+.bit_3 {
+  animation: bit3 0.7s infinite alternate;
+}
+
+.bit_4 {
+  animation: bit4 0.8s infinite alternate;
+}
+
+.bit_5 {
+  animation: bit5 0.9s infinite alternate;
+}
+
+.bit_6 {
+  animation: bit6 1s infinite alternate;
+}
+
+@keyframes bit1 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 10px;
+  }
+}
+
+@keyframes bit2 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 8px;
+  }
+}
+
+@keyframes bit3 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 4px;
+  }
+}
+
+@keyframes bit4 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 12px;
+  }
+}
+
+@keyframes bit5 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 6px;
+  }
+}
+
+@keyframes bit6 {
+  0% {
+    height: 2px;
+  }
+
+  100% {
+    height: 4px;
+  }
+}
+
+.play_icon {
+  color: #fff;
+  font-size: 18px;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translate(0, -50%);
+  cursor: pointer;
+  transition: 0.2s;
+  opacity: 0;
+}
+
+.play_icon:hover {
+  color: #00ffdd;
+}
+
+.play_icon.show {
+  opacity: 1;
+}
+
+.search_box {
+  position: relative;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.search_input {
+  padding: 10px 10px 10px 40px;
+  border-radius: 5px;
+  background-color: #101010;
+  border: 1px solid #101010;
+  box-sizing: border-box;
+  outline: 0;
+  transition: 0.2s;
+  width: 100%;
+  color: #fff;
+}
+
+.search_input:hover {
+  border-color: #00ffdd;
+}
+
+.search_input:focus {
+  border-color: #00ffdd;
+}
+
+.search_icon {
+  color: #00ffdd;
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-size: 14px;
+}
+
+@media (max-width: 1439px) {
+  .playlist_box {
+    width: calc(100% / 4 - 20px);
+  }
+
+  .right_content {
+    width: calc(100% - 245px);
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .playlist_box {
+    width: calc(100% / 5 - 20px);
+  }
+
+  .right_content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    background-color: #101010;
+  }
+
+  .hidden_background {
+    background-color: #00000090;
+  }
+
+  .user_musics {
+    position: fixed !important;
+    top: calc(100% - 140px);
+    left: 50%;
+    width: calc(100% - 40px);
+    transform: translate(-50%, 0);
+    height: 200px;
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+
+  .user_musics.show {
+    top: calc(100% - 340px);
+    padding: 0;
+    opacity: 1;
+  }
+
+  .user_music:hover {
+    background-color: #151515;
+  }
+
+  .user_music.show {
+    background-color: #202020;
+  }
+}
+
+@media (max-width: 768px) {
+  .user_playlist_box {
+    height: 129px;
+  }
+}
+
+@media (max-width: 767px) {
+  .playlist_box {
+    width: calc(100% / 3 - 20px);
+  }
+
+  .playlists::-webkit-scrollbar {
+    width: 0;
+  }
+
+  .user_playlist_box {
+    height: 112px;
+  }
+
+  .user_playlist_box .playlist_name {
+    font-size: 12px;
+  }
+
+  .playlist_name {
+    font-size: 12px;
+  }
+
+  .right_content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+  }
+
+  .playlist_tracks {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .playlists {
+    margin-bottom: 180px;
+  }
+
+  .user_musics {
+    width: 100%;
+    top: 100% !important;
+    border-bottom: 2px solid #101010;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .user_musics.show {
+    top: calc(100% - 370px) !important;
+  }
+}
+
+@media (max-width: 424px) {
+  .right_content {
+    width: calc(100% - 20px);
+    padding: 0 20px;
+  }
+
+  .playlist_box {
+    width: calc(100% / 2 - 10px);
+    margin-right: 10px;
+  }
+
+  .user_musics.show {
+    top: calc(100% - 360px) !important;
+  }
+
+  .music_artist {
+    font-size: 12px;
+  }
+
+  .music_name {
+    font-size: 12px;
+  }
+
+  .playlist_icon {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 375px) {
+  .user_playlist_box {
+    height: 161px;
+  }
+}
+
+@media (max-width: 374px) {
+  .right_content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 320px) {
+  .user_playlist_box {
+    height: 134px;
+  }
+}
